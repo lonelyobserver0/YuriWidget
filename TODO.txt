@@ -1,0 +1,4 @@
+Better README
+Better DOCS in the code
+Check for error handling 
+
