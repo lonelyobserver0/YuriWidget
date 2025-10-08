@@ -1,3 +1,4 @@
 .vscode/
 build/yuriwidget
 build/yuriwidget-client
+build/yuriwidgetctl
