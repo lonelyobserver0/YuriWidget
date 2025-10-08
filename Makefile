@@ -1,23 +1,17 @@
-CC = gcc
-CFLAGS = -Wall -g `pkg-config --cflags gtk+-3.0 webkit2gtk-4.0 json-glib-1.0`
-LDFLAGS = `pkg-config --libs gtk+-3.0 webkit2gtk-4.0 json-glib-1.0` -pthread
+CFLAGS = -Wall -g $(shell pkg-config --cflags gtk+-3.0 webkit2gtk-4.0 json-glib-1.0)
+LDFLAGS =  -pthread $(shell pkg-config --libs gtk+-3.0 webkit2gtk-4.0 json-glib-1.0) 
 
 INCLUDES = -Iinclude -Isrc/server/headers
 
-CLIENT_SRC = src/client/yuriwidget_client.c
+CLIENT_SRC = $(wildcard src/client/*.c)
 CLIENT_BIN = build/yuriwidgetctl
 
-SERVER_SRC = \
-    src/server/main.c \
-    src/server/window.c \
-    src/server/config.c \
-    src/server/socket_server.c
-
+SERVER_SRC = $(wildcard src/server/*.c)
 SERVER_BIN = build/yuriwidget
 
-.PHONY: all clean
+.PHONY: build clean
 
-all: $(CLIENT_BIN) $(SERVER_BIN)
+build: $(CLIENT_BIN) $(SERVER_BIN)
 
 $(CLIENT_BIN): $(CLIENT_SRC)
 	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $^
@@ -28,6 +22,8 @@ $(SERVER_BIN): $(SERVER_SRC)
 clean:
 	rm -f $(CLIENT_BIN) $(SERVER_BIN)
 
+setup: 
+	mkdir build
 
 PREFIX ?= /usr/local
 
