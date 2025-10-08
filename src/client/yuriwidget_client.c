@@ -29,6 +29,8 @@ void send_command(const char *cmd, const char *title) {
     close(sock);
 }
 
+
+/* do better error handling */ 
 int main(int argc, char *argv[]) {
     if (argc != 3) {
         fprintf(stderr, "Usage: %s [show|hide] <title>\n", argv[0]);
